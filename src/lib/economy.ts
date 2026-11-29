@@ -18,7 +18,11 @@ export const level=(xp:number)=>1+Math.floor(Math.max(0,xp)/100)
 export function parisDay(date:Date){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
 export function monday(day:string){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)}
 export function elapsed(s:Focus,now:number){return Math.min(5400,s.worked_seconds+(s.running_since?Math.max(0,Math.floor((Math.min(now,Date.parse(s.started_at)+43200000)-Date.parse(s.running_since))/1000)):0))}
-export function focusPay(seconds:number,paidToday:number){const mins=Math.floor(Math.min(seconds,5400)/60);return seconds<300?0:Math.max(0,Math.min(mins,150-paidToday))}
+// UI estimate only. The server awards the same marginal tariff under a user lock.
+export function schoolPayTotal(minutes:number){const n=Math.max(0,Math.floor(minutes));return Math.min(n,150)+Math.max(0,Math.min(n,240)-150)*0.5+Math.max(0,n-240)*0.25}
+export function focusPay(seconds:number,admissibleToday:number){const mins=Math.floor(Math.max(0,Math.min(seconds,5400))/60);return seconds<300?0:schoolPayTotal(admissibleToday+mins)-schoolPayTotal(admissibleToday)}
+export function admissibleMinutes(sessions:Focus[],day:string){return sessions.filter(s=>s.state==='completed'&&s.day===day&&s.worked_seconds>=300).reduce((n,s)=>n+Math.floor(s.worked_seconds/60),0)}
+export function schoolPayTier(minutes:number){return minutes<150?{rate:1,next:150,nextRate:0.5}:minutes<240?{rate:0.5,next:240,nextRate:0.25}:{rate:0.25,next:null,nextRate:null}}
 export function quests(sessions:Focus[],ledger:Transaction[],day:string){
  const start=monday(day),end=new Date(start+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+7);const until=end.toISOString().slice(0,10)
  const eligible=sessions.filter(s=>s.state==='completed'&&s.worked_seconds>=300&&s.day!>=start&&s.day!<until)

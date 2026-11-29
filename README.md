@@ -17,7 +17,7 @@ Le dépôt ignore `.env.local`, ses sauvegardes, `node_modules`, `dist` et `.ver
 
 ## Base locale et migrations
 
-`supabase/migrations/20261129112031_grind_v1.sql` a été créée par CLI et contient le starter puis les RPC complètes. `schema-starter.sql` est conservé ; `rpc.sql` est la source complémentaire. **Appliquer uniquement la migration complète**, une fois. `grind_snapshot` fournit le registre entier et le solde agrégé ; achats et récompenses restent décidés en SQL, sous verrou par utilisateur. RLS interdit toute écriture directe. Request UUID persisté jusqu’à réponse certaine, rejouable avec contenu identique.
+`supabase/migrations/20261129112031_grind_v1.sql` a été créée par CLI et contient le starter puis les RPC complètes. `schema-starter.sql` est conservé ; `rpc.sql` est la source complémentaire. **Installation neuve : appliquer toutes les migrations versionnées dans l’ordre, une fois.** Les deux fichiers starter/RPC sont des références V1 historiques, pas des scripts de mise à jour. Pour une base V1 déjà installée, appliquer seulement `supabase/migrations/20261129162418_progressive_school_pay.sql` : paliers 150/240 min, fractions exactes, aucun recalcul historique. Appliquer la migration serveur avant de publier l’interface correspondante. `grind_snapshot` fournit le registre entier et le solde agrégé ; achats et récompenses restent décidés en SQL, sous verrou par utilisateur. RLS interdit toute écriture directe. Request UUID persisté jusqu’à réponse certaine, rejouable avec contenu identique.
 
 Avec Docker/Supabase CLI disponibles, dans un environnement local jetable :
 

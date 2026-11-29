@@ -48,3 +48,18 @@ Décision : la référence Figma décrit un atlas 1228×1156 / 400 ms mais ne co
 ### Livraison demandée sans prolonger les vérifications
 Le manager demande de pousser maintenant pour limiter le crédit. Code V1.1 implémenté, aucun changement Supabase/économie/authentification ; les handlers et le calcul du chrono réel sont conservés. Vérifications déjà exécutées : lint/build, 60 tests unitaires dont 24 h de moteur simulées, 28 E2E mobile/desktop, une matrice complète de 12 tests iPad émulés Chromium/WebKit et 203 contrôles SQL locaux réussis. Après les derniers raffinements visuels, une seconde matrice a passé 11/12 tests ; le stress WebKit de 25 routes a dépassé 30 s sur cet hôte. Son budget est maintenant 60 s mais cette ultime passe n’a pas été relancée. Les raffinements récents (accessoires portés, compaction immersive et effacement immédiat lors des changements de géométrie) ont passé lint/tests/build, sans répétition intégrale de la matrice.
 WebKit Linux a été débloqué par bibliothèques Ubuntu extraites localement dans .companion-kit, sans installation système ; ce n’est pas Safari sur un iPad physique. Captures et vidéos avec données synthétiques enregistrées et inspectées. Écriture originale seule héritée comme validée ; les autres poses restent candidates à approbation artistique. Verdict production NO-GO en attente de cette approbation, du contrôle final et de l’iPad réel. Branche et PR uniquement ; aucune fusion/production.
+
+
+## Réforme économique v1.1 — 29 novembre 2026
+- [x] A — audit RPC/registre/UI ; branche `feat/progressive-school-pay`, arbre initial propre.
+- [x] B — migration additive CLI `20261129162418_progressive_school_pay.sql` : paliers marginaux 1/0,5/0,25, registre/XP/agrégats/deltas numeric exacts, verrou/idempotence/ACL conservés. Historique inchangé, cumul admissible basé sur worked_seconds, pas sur paid_minutes historique.
+- [x] C — estimation en direct, taux et prochain seuil, règlement profil et contrats normatifs actualisés ; design existant conservé.
+- [x] D — 36 tests navigateur mockés mobile/desktop : paliers pendant session, pause/reload, minuit Paris, non-régression de toutes les pages et du compagnon.
+- [x] E — revue ciblée du dispatcher, droits RPC et RLS inchangés, fractions exactes de bout en bout ; scan secret des 15 fichiers et git diff --check réussis.
+- [ ] Publication — branche/PR de livraison, migration distante avec accord explicite, puis fusion et production.
+Validation intermédiaire : lint et 74 tests unitaires réussis, build réussi, 247 contrôles SQL/RLS/RPC/concurrence réussis, dont achats concurrents avec solde fractionnaire.
+Décision : XP conserve la correspondance avec les gains positifs de travail, désormais au quart de G. Aucun bonus, note, prix ni récompense de mission modifié. Les transactions antérieures et les résultats d’idempotence sont conservés.
+
+Prépublication : le schéma distant est bien la V1 attendue (hash du dispatcher identique à la source versionnée), aucune vue dépendante supplémentaire ; autorisation explicite de migration distante demandée avant application. Advisors préexistants : table privée sans policy volontairement inaccessible ; rls_auto_enable retourne event_trigger (non invocable comme une RPC ordinaire) ; protection des mots de passe compromis désactivée, hors réforme.
+
+Recette tablette en cours : 12 tests du compagnon réussis (dont les 25 navigations sous WebKit). Deux défauts des tests économiques corrigés : interception HTTP contournée par le service worker au reload et lecture du minuteur avant confirmation de pause ; aucune modification fonctionnelle requise. Suite complète relancée.
