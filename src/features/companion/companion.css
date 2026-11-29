@@ -1,0 +1,27 @@
+.companion-overlay{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:8;pointer-events:none;user-select:none;-webkit-user-select:none;image-rendering:pixelated}
+.companion-header{position:relative;min-height:152px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.companion-controls{position:relative;z-index:31;margin-top:-10px}
+.companion-controls summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted);font-size:12px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--dark)}
+.companion-controls summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.companion-settings{position:absolute;right:0;top:52px;width:min(330px,calc(100vw - 48px));padding:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 40px #160f2980;border-radius:12px}
+.companion-fallback{position:absolute;right:36px;top:52px;width:64px;height:74px;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:8}
+.immersive-room{position:relative;width:100%;max-width:800px;margin-inline:auto;aspect-ratio:20/9;overflow:hidden;border-radius:12px;background:#23182f;border:1px solid var(--line);isolation:isolate;pointer-events:none}
+.immersive-room canvas{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.room-light{position:absolute;inset:0;background:radial-gradient(ellipse at 58% 38%,#ffd47712,transparent 65%);pointer-events:none}
+main[data-immersive=true]{max-width:1280px}
+main[data-immersive=true] .companion-header{min-height:44px}
+main[data-immersive=true] .timer-card{order:-1;border:1px solid var(--line);background:linear-gradient(135deg,var(--panel),var(--dark));padding:16px;gap:8px}
+main[data-immersive=true] .timer{color:var(--gold);font-size:clamp(60px,7vw,86px);line-height:1.2}
+.focus-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.focus-heading button{min-height:44px;font-size:12px}
+@media(min-width:900px){main[data-immersive=true] .columns{grid-template-columns:minmax(0,1fr) 300px}}
+@media(prefers-reduced-motion:reduce){.room-light{background:#ffd47706}}
+.hero>img{object-fit:contain}
+
+/* Compact presentation keeps the single real timer and the room together on iPad landscape. */
+main[data-immersive=true]{padding-top:16px}
+main[data-immersive=true] .companion-header{margin-bottom:16px}
+main[data-immersive=true] .focus-heading h1{font-size:24px;line-height:30px;margin-bottom:4px}
+main[data-immersive=true] .timer-card{padding:12px;gap:8px}
+main[data-immersive=true] .timer{font-size:64px;line-height:1.2}
+@media(min-width:600px) and (max-width:899px){main[data-immersive=true] .columns{grid-template-columns:minmax(0,1fr)}}
