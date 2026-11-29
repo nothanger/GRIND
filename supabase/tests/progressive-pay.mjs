@@ -13,7 +13,7 @@ export async function prepareLegacyPay(admin){
  }
  return {subject,rows:await historicalRows(admin)}
 }
-async function historicalRows(admin){return (await admin.query("select jsonb_build_object('sessions',(select jsonb_agg(to_jsonb(s) order by id) from public.focus_sessions s where user_id=$1),'transactions',(select jsonb_agg(to_jsonb(t) order by id) from public.transactions t where user_id=$1)) as value",[historicalUser])).rows[0].value}
+async function historicalRows(admin){return (await admin.query("select jsonb_build_object('sessions',(select jsonb_agg(to_jsonb(s) order by id) from public.focus_sessions s where user_id=$1),'transactions',(select jsonb_agg(to_jsonb(t)-'correction_of' order by id) from public.transactions t where user_id=$1)) as value",[historicalUser])).rows[0].value}
 export async function verifyProgressivePay({admin,connect,rpc,act,age,open,ok,fail,legacy}){
  assert.deepEqual(await historicalRows(admin),legacy.rows);ok(true,'upgrade preserves historical rows byte-for-value')
  const clients=[]

@@ -27,7 +27,7 @@ export function quests(sessions:Focus[],ledger:Transaction[],day:string){
  const start=monday(day),end=new Date(start+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+7);const until=end.toISOString().slice(0,10)
  const eligible=sessions.filter(s=>s.state==='completed'&&s.worked_seconds>=300&&s.day!>=start&&s.day!<until)
  const days=new Map<string,number>();eligible.forEach(s=>days.set(s.day!, (days.get(s.day!)??0)+Math.floor(s.worked_seconds/60)))
- const prep=new Set(ledger.filter(t=>t.event_key===`task:${t.day}:prepare`&&t.day>=start&&t.day<until).map(t=>t.day))
+ const prep=new Set(ledger.filter(t=>t.kind==='task'&&t.event_key.split(':')[2]==='prepare'&&ledger.filter(c=>c.correction_of===t.id).reduce((n,c)=>n+c.amount,0)>-t.amount&&t.day>=start&&t.day<until).map(t=>t.day))
  return [{code:'days',label:'25 minutes sur 5 jours',value:[...days.values()].filter(n=>n>=25).length,target:5,reward:50},{code:'minutes',label:'300 minutes de travail',value:eligible.reduce((n,s)=>n+Math.floor(s.worked_seconds/60),0),target:300,reward:60},{code:'subjects',label:'Explorer 3 matières',value:new Set(eligible.map(s=>s.subject_id)).size,target:3,reward:30},{code:'prepare',label:'Préparer sur 2 jours',value:prep.size,target:2,reward:40}].map(q=>({...q,awarded:ledger.some(t=>t.event_key===`quest:${start}:${q.code}`)}))
 }
 export function streak(sessions:Focus[],day:string){const days=new Map<string,number>();sessions.filter(s=>s.state==='completed').forEach(s=>days.set(s.day!, (days.get(s.day!)??0)+Math.floor(s.worked_seconds/60)));let n=0;const d=new Date(day+'T12:00Z');if((days.get(day)??0)<25)d.setUTCDate(d.getUTCDate()-1);while((days.get(d.toISOString().slice(0,10))??0)>=25){n++;d.setUTCDate(d.getUTCDate()-1)}return n}

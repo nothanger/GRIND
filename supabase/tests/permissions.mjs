@@ -10,7 +10,7 @@ const wrappers = [
  'public.grind_focus_pause(uuid,uuid)',
  'public.grind_focus_resume(uuid,uuid)',
  'public.grind_focus_cancel(uuid,uuid)',
- 'public.grind_focus_finish(uuid,uuid,text,boolean,jsonb)',
+ 'public.grind_focus_finish(uuid,uuid,text,boolean,jsonb,integer)',
  'public.grind_grade_upsert(uuid,uuid,uuid,text,date,numeric,numeric,numeric)',
  'public.grind_grade_delete(uuid,uuid)',
  'public.grind_purchase(uuid,text)',

@@ -1,6 +1,6 @@
 import {describe,test,expect} from 'vitest'
 import {averages,gradeReward,normalized,gradeTargets,rank,level,elapsed,focusPay,schoolPayTotal,schoolPayTier,admissibleMinutes,parisDay,monday,quests,streak} from './economy'
-import type {Grade,Focus} from './types'
+import type {Grade,Focus,Transaction} from './types'
 const grade=(id:string,score:number,rest:Partial<Grade>={}):Grade=>({id,subject_id:'math',title:id,assessment_date:'2026-11-29',score,out_of:20,coefficient:1,awarded_amount:0,deleted_at:null,...rest})
 const session=(rest:Partial<Focus>={}):Focus=>({id:'s',subject_id:'math',label:'',planned_minutes:25,state:'completed',started_at:'2026-11-29T10:00:00Z',running_since:null,worked_seconds:1500,paid_minutes:25,day:'2026-11-29',evidence:'Preuve',...rest})
 describe('contrat économique',()=>{
@@ -17,4 +17,12 @@ describe('contrat économique',()=>{
  test('historique plafonné, jours, états et minimum admissible',()=>{const ss=[session({worked_seconds:5400,paid_minutes:90}),session({worked_seconds:5400,paid_minutes:60}),session({worked_seconds:3600,paid_minutes:0}),session({worked_seconds:299}),session({state:'canceled',worked_seconds:300}),session({state:'paused',worked_seconds:300}),session({day:'2026-11-28'})];expect(admissibleMinutes(ss,'2026-11-29')).toBe(240);expect(admissibleMinutes(ss,'2026-11-28')).toBe(25);expect(focusPay(300,admissibleMinutes(ss,'2026-11-29'))).toBe(1.25)})
  test('Paris DST, jour et semaine ISO',()=>{expect(parisDay(new Date('2026-03-28T23:30Z'))).toBe('2026-03-29');expect(parisDay(new Date('2026-10-25T23:30Z'))).toBe('2026-10-26');expect(monday('2026-11-29')).toBe('2026-11-23');expect(monday('2026-11-30')).toBe('2026-11-30')})
  test('missions et série sans gain fictif',()=>{const ss=Array.from({length:5},(_,i)=>session({id:String(i),day:`2026-11-${23+i}`,worked_seconds:3600,subject_id:String(i%3)}));const q=quests(ss,[],'2026-11-29');expect(q.slice(0,3).every(q=>q.value>=q.target)).toBe(true);expect(q.every(q=>!q.awarded)).toBe(true);expect(streak(ss,'2026-11-28')).toBe(5);expect(quests(ss,[],'2026-11-30')[0].value).toBe(0)})
+})
+
+test('préparations annulées exclues des missions et réattribution comptée une fois',()=>{
+ const base:Transaction={id:'bonus',event_key:'task:2026-11-29:prepare',kind:'task',amount:15,xp_delta:15,label:'Préparation',day:'2026-11-29',created_at:'2026-11-29T17:49:37Z'}
+ const correction:Transaction={...base,id:'correction',event_key:'correction:bonus',kind:'correction',amount:-15,xp_delta:-15,correction_of:base.id}
+ const value=(rows:Transaction[])=>quests([],rows,'2026-11-29').find(q=>q.code==='prepare')!.value
+ expect(value([base])).toBe(1);expect(value([base,correction])).toBe(0)
+ expect(value([base,correction,{...base,id:'retry',event_key:'task:2026-11-29:prepare:session'}])).toBe(1)
 })

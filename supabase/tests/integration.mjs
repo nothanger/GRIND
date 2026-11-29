@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+import {verifyEconomicIncident} from './economic-incident.mjs'
 import {verifyNarrative} from './narrative.mjs'
 import {prepareLegacyPay,verifyProgressivePay} from './progressive-pay.mjs'
 import {installPermissionWitnesses,verifyPermissions} from './permissions.mjs'
@@ -16,7 +17,13 @@ const db=new EmbeddedPostgres({databaseDir:join(dir,'data'),port:55439,user:'pos
 let admin,a,b,anon;let checks=0
 const ok=(v,msg)=>{assert.ok(v,msg);checks++}
 const fail=async(fn,msg)=>{await assert.rejects(fn);checks++;if(msg) void msg}
-const rpc=async(c,name,args=[])=>{const params=args.map((_,i)=>'$'+(i+1)).join(',');return (await c.query(`select public.grind_${name}(${params}) as result`,args)).rows[0].result}
+const rpc=async(c,name,args=[])=>{
+ // Legacy regression scenarios explicitly confirm their full synthetic stopwatch.
+ if(name==='focus_finish'&&args.length===5){
+  const row=(await c.query("select least(5400,worked_seconds+case when running_since is null then 0 else greatest(0,floor(extract(epoch from (least(now(),started_at+interval '12 hours')-running_since)))::int) end)/60 as minutes from public.focus_sessions where id=$1",[args[1]])).rows[0]
+  args=[...args,row?.minutes??0];args[4]=Object.fromEntries(Object.entries(args[4]).map(([k,v])=>[k,typeof v==='string'?{selected:true,evidence:v}:v]))
+ }
+const params=args.map((_,i)=>'$'+(i+1)).join(',');return (await c.query(`select public.grind_${name}(${params}) as result`,args)).rows[0].result}
 const act=(c,name,args=[])=>rpc(c,name,[uuid(),...args])
 const age=async(id,seconds)=>admin.query("update public.focus_sessions set started_at=now()-($2||' seconds')::interval,running_since=now()-($2||' seconds')::interval where id=$1",[id,seconds])
 const open=s=>s.sessions.find(s=>s.state==='active'||s.state==='paused')
@@ -114,6 +121,7 @@ try{
  ok(!(await rpc(b,'snapshot')).subjects.some(x=>x.name==='Matière ajoutée légitimement'),'isolation de la matière créée')
  ok((await admin.query("select count(*)::int n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity")).rows[0].n===0,'RLS partout')
  await verifyProgressivePay({admin,connect,rpc,act,age,open,ok,fail,legacy})
+ await verifyEconomicIncident({admin,connect,rpc,act,age,open,ok,fail})
  await verifyNarrative({admin,connect,rpc,ok,fail})
  console.log(`SQL PostgreSQL réel : ${checks} contrôles réussis, dont concurrence achats, RLS A/B/anon, idempotence et économie.`)
 }finally{for(const c of [a,b,anon,admin])if(c)await c.end();await db.stop();await rm(dir,{recursive:true,force:true})}
