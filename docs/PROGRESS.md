@@ -20,3 +20,10 @@ E : aucune publication, aucun commit/push/merge, aucune écriture Supabase dista
 - [x] 203 contrôles PostgreSQL local réussis (ACL/RLS/RPC, missions via focus_finish, isolation A/B, idempotence, achats et fins concurrents), 22 tests unitaires, 16 E2E HTTP mockés, lint et build réussis ; git diff --check et assemblage starter + RPC vérifiés.
 Fermeture complémentaire : EXECUTE hérité de PUBLIC/anon/authenticated révoqué sur les fonctions privées, sans GRANT générique ; USAGE privé accordé avec les ACL finales dans la même transaction. Troisième témoin à EXECUTE PUBLIC par défaut et contrôle de non-exposition entre les deux transactions de migration réussis.
 Décision : aucun changement métier ou de design ; aucune base distante contactée. Verdict GO pour le correctif local. Les réserves Auth/PostgREST réel et advisors précédemment documentées restent applicables.
+
+## V1.0.1 — identité PWA officielle
+- [x] Export SVG officiel récupéré via MCP Figma (fichier i91P6EvFSlU9b5V11B7EdO, nœud 5:135), conservé dans docs/reference ; rasterisation reproductible dans scripts/generate-pwa-icons.mjs. Aucune illustration générée.
+- [x] Six PNG dans public/icons : 192, 512, maskable 512, Apple 180, favicons 32/16. Dimensions réelles et identité binaire public/dist contrôlées ; masque opaque et emblème dans le disque sûr (rayon mesuré 188,50 px ≤ 204,8 px), inspection visuelle effectuée.
+- [x] Manifeste GRIND/standalone/couleurs #201735, purposes any/maskable distincts, liens HTML, anciennes icônes retirées. Test navigateur réel : anciennes entrées de précache supprimées à l’activation ; six nouveaux assets présents. Prompt de mise à jour existant conservé.
+- [x] npm run lint, npm test (22 tests), npm run build réussis (build relancé après une première interruption). Version npm 1.0.1, dépendances inchangées. Aucune modification de src/, de Supabase, de l’économie ou des menus.
+Décision : marge maskable de 32 px sur 512, fond opaque #201735 ; fond de l’export standard #211238 conforme au cadre Figma. Publication sur main explicitement autorisée avec le message demandé.
