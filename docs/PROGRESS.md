@@ -52,14 +52,16 @@ WebKit Linux a été débloqué par bibliothèques Ubuntu extraites localement d
 
 ## Réforme économique v1.1 — 29 novembre 2026
 - [x] A — audit RPC/registre/UI ; branche `feat/progressive-school-pay`, arbre initial propre.
-- [x] B — migration additive CLI `20261129162418_progressive_school_pay.sql` : paliers marginaux 1/0,5/0,25, registre/XP/agrégats/deltas numeric exacts, verrou/idempotence/ACL conservés. Historique inchangé, cumul admissible basé sur worked_seconds, pas sur paid_minutes historique.
+- [x] B — migration additive CLI `20261129164241_progressive_school_pay.sql` : paliers marginaux 1/0,5/0,25, registre/XP/agrégats/deltas numeric exacts, verrou/idempotence/ACL conservés. Historique inchangé, cumul admissible basé sur worked_seconds, pas sur paid_minutes historique.
 - [x] C — estimation en direct, taux et prochain seuil, règlement profil et contrats normatifs actualisés ; design existant conservé.
 - [x] D — 36 tests navigateur mockés mobile/desktop : paliers pendant session, pause/reload, minuit Paris, non-régression de toutes les pages et du compagnon.
 - [x] E — revue ciblée du dispatcher, droits RPC et RLS inchangés, fractions exactes de bout en bout ; scan secret des 15 fichiers et git diff --check réussis.
-- [ ] Publication — branche `feat/progressive-school-pay` et [PR #2](https://github.com/nothanger/GRIND/pull/2) publiées ; [Preview Vercel](https://grind-3eclm929c-nothangers-projects.vercel.app) READY. Migration distante en attente de l’accord explicite demandé ; aucune fusion dans main ni écriture distante effectuée.
+- [ ] Publication — branche `feat/progressive-school-pay` et [PR #2](https://github.com/nothanger/GRIND/pull/2) publiées ; [Preview Vercel](https://grind-3eclm929c-nothangers-projects.vercel.app) READY. Accord du manager reçu ; migration appliquée sur le projet cible, contrôles serveur réussis ; fusion et contrôle de production en cours.
 Validation intermédiaire : lint et 74 tests unitaires réussis, build réussi, 247 contrôles SQL/RLS/RPC/concurrence réussis, dont achats concurrents avec solde fractionnaire.
 Décision : XP conserve la correspondance avec les gains positifs de travail, désormais au quart de G. Aucun bonus, note, prix ni récompense de mission modifié. Les transactions antérieures et les résultats d’idempotence sont conservés.
 
 Prépublication : le schéma distant est bien la V1 attendue (hash du dispatcher identique à la source versionnée), aucune vue dépendante supplémentaire ; autorisation explicite de migration distante demandée avant application. Advisors préexistants : table privée sans policy volontairement inaccessible ; rls_auto_enable retourne event_trigger (non invocable comme une RPC ordinaire) ; protection des mots de passe compromis désactivée, hors réforme ([documentation](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection)).
 
 Recette finale : lint, 74 unitaires, 247 contrôles SQL, 36 E2E mobile/desktop et 20 E2E tablette simulée Chromium/WebKit réussis ; build de production réussi. Les tests couvrent aussi la stabilité après 25 navigations du compagnon sous WebKit. Fixtures économiques : service worker bloqué uniquement dans les tests HTTP (le test PWA dédié le conserve), lecture du minuteur après confirmation de pause. iPad physique non testé.
+
+Publication autorisée : migration serveur appliquée, version MCP `20261129164241` ; fichier local renommé pour aligner l’historique et éviter une application en double. Contenu SQL testé inchangé. Dispatcher distant identique au fichier, numeric exact, RLS de la vue conservée, anon interdit et authenticated autorisé. Exemples du barème vérifiés en lecture seule ; empreinte du registre antérieur inchangée.
