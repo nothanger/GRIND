@@ -94,3 +94,4 @@ Décisions : colonne correction_of liée au même propriétaire ; plusieurs corr
 - [ ] Premier affichage narratif dans la PWA réelle : confirmation manuelle attendue après blocage du contrôle navigateur pendant la mise à jour ; ne pas assimiler le test serveur au parcours HTTP complet.
 Décision : worktree isolé pour préserver les modifications économiques parallèles ; aucune donnée confidentielle dans les fichiers de livraison, les commits ou les rapports. Voir docs/NARRATIVE-ACTIVATION.md.
 Validation après alignement de l’historique : lint, 81 tests unitaires, build activé et 5 896 contrôles PostgreSQL synthétiques réussis (RLS, RPC, idempotence, concurrence économique et transitions narratives). Contrôle de confidentialité du dépôt et de dist avec la référence privée réussi.
+Recette privée après alignement : 23 157 contrôles PostgreSQL réussis, 27 chemins validés, p95 SQL local 19,06 ms ; aucune donnée narrative journalisée.
