@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
-export default defineConfig({ plugins: [react(), tailwind(), VitePWA({
+export default defineConfig({ build:{sourcemap:false}, plugins: [react(), tailwind(), VitePWA({
  registerType: 'prompt',
  includeAssets: ['avatar.svg','landscape.svg','icons/*.png'],
  manifest: {
