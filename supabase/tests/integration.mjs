@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+import {prepareLegacyPay,verifyProgressivePay} from './progressive-pay.mjs'
 import {installPermissionWitnesses,verifyPermissions} from './permissions.mjs'
 import {randomUUID as uuid} from 'node:crypto'
 const tools=process.env.GRIND_SQL_TOOLS
@@ -22,6 +23,7 @@ try{
  await db.initialise();await db.start();admin=db.getPgClient();await admin.connect()
  await admin.query(await readFile(new URL('./bootstrap.sql',import.meta.url),'utf8'))
  const witnessesBefore=await installPermissionWitnesses(admin)
+ let legacy
  for(const f of (await readdir(new URL('../migrations/',import.meta.url))).sort()){
   const sql=await readFile(new URL('../migrations/'+f,import.meta.url),'utf8')
   if(f==='20261129112031_grind_v1.sql'){
@@ -31,6 +33,7 @@ try{
    const schema=(await admin.query("select has_schema_privilege('authenticated','grind_private','USAGE') or has_schema_privilege('anon','grind_private','USAGE') as client_usage")).rows[0]
    ok(!schema.client_usage,'no private-schema exposure between migration transactions')
    await admin.query(sql.slice(boundary))
+   legacy=await prepareLegacyPay(admin)
   }else await admin.query(sql)
  }
  const connect=async(role,user)=>{const c=db.getPgClient();await c.connect();await c.query(`set role ${role}`);if(user)await c.query("select set_config('request.jwt.claim.sub',$1,false)",[user]);return c}
@@ -52,7 +55,7 @@ try{
  s=await act(a,'focus_start',[subject,5,'court']);id=open(s).id;await age(id,299);s=await act(a,'focus_finish',[id,'Courte recherche',true,{}]);ok(s.balance.available_balance===55,'4m59 zéro')
  s=await act(a,'focus_start',[subject,5,'pause']);id=open(s).id;await age(id,300);s=await act(a,'focus_pause',[id]);ok(s.sessions.find(x=>x.id===id).worked_seconds===300,'pause accumule');s=await act(a,'focus_resume',[id]);s=await act(a,'focus_cancel',[id]);ok(s.balance.available_balance===55,'cancel zéro')
  s=await act(a,'focus_start',[subject,90,'long']);id=open(s).id;await age(id,6000);s=await act(a,'focus_finish',[id,'Travail long terminé',true,{}]);ok(s.sessions.find(x=>x.id===id).worked_seconds===5400,'cap 90')
- s=await act(a,'focus_start',[subject,90,'plafond']);id=open(s).id;await age(id,5400);s=await act(a,'focus_finish',[id,'Travail du soir',true,{}]);ok(s.sessions.find(x=>x.id===id).paid_minutes===10,'cap journalier 150')
+ s=await act(a,'focus_start',[subject,90,'plafond']);id=open(s).id;await age(id,5400);s=await act(a,'focus_finish',[id,'Travail du soir',true,{}]);ok(s.sessions.find(x=>x.id===id).paid_minutes===90,'90 min admissibles sans plafond journalier')
  // Grade deltas, duplicates, references, accounting debt and chronological recalculation.
  const day=s.profile.season_start
  s=await act(a,'grade_upsert',[null,subject,'Contrôle',day,16,20,1]);let grade=s.grades.find(g=>g.title==='Contrôle');ok(grade.awarded_amount===60,'grade 16')
@@ -91,8 +94,9 @@ try{
  const beforeTask=(await rpc(a,'snapshot')).balance.net_balance
  const finishes=await Promise.allSettled([act(a,'focus_finish',[id,'Exercice difficile résolu',true,{difficult:'Méthode détaillée'}]),act(c,'focus_finish',[id,'Exercice difficile résolu',true,{difficult:'Méthode détaillée'}])]);await c.end()
  ok(finishes.filter(x=>x.status==='fulfilled').length===1,'fin concurrente unique')
- s=await rpc(a,'snapshot');ok(s.balance.net_balance===beforeTask+10,'un bonus, minutes au plafond')
- s=await act(a,'focus_start',[subject,5,'deuxième bonus']);id=open(s).id;await age(id,300);s=await act(a,'focus_finish',[id,'Nouvel exercice difficile',true,{difficult:'Autre méthode détaillée'}]);ok(s.balance.net_balance===beforeTask+10,'bonus journalier unique')
+ s=await rpc(a,'snapshot');ok(s.balance.net_balance===beforeTask+10+s.transactions.find(t=>t.event_key==='focus:'+id).amount,'un bonus et minutes au taux progressif')
+ const afterTask=s.balance.net_balance
+ s=await act(a,'focus_start',[subject,5,'deuxième bonus']);id=open(s).id;await age(id,300);s=await act(a,'focus_finish',[id,'Nouvel exercice difficile',true,{difficult:'Autre méthode détaillée'}]);ok(s.balance.net_balance===afterTask+s.transactions.find(t=>t.event_key==='focus:'+id).amount,'bonus journalier unique')
  // Old wall-clock session: resume is rejected, finish is safe and capped.
  s=await act(a,'focus_start',[subject,90,'expiration']);id=open(s).id;await age(id,45000)
  await fail(()=>act(a,'focus_pause',[id]));s=await act(a,'focus_finish',[id,'Travail arrêté à la limite',true,{}]);ok(s.sessions.find(x=>x.id===id).worked_seconds===5400,'12 h clôture propre')
@@ -108,5 +112,6 @@ try{
  s=await act(a,'subject_create',['Matière ajoutée légitimement']);ok(s.subjects.some(x=>x.name==='Matière ajoutée légitimement'),'création de matière autorisée')
  ok(!(await rpc(b,'snapshot')).subjects.some(x=>x.name==='Matière ajoutée légitimement'),'isolation de la matière créée')
  ok((await admin.query("select count(*)::int n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity")).rows[0].n===0,'RLS partout')
+ await verifyProgressivePay({admin,connect,rpc,act,age,open,ok,fail,legacy})
  console.log(`SQL PostgreSQL réel : ${checks} contrôles réussis, dont concurrence achats, RLS A/B/anon, idempotence et économie.`)
 }finally{for(const c of [a,b,anon,admin])if(c)await c.end();await db.stop();await rm(dir,{recursive:true,force:true})}
