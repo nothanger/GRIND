@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "orientation": "right; mirror left except validated writing",
+  "animations": {
+    "idle": {
+      "atlas": "a",
+      "row": 0,
+      "frames": 8,
+      "frameMs": 200,
+      "loop": true,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "walk": {
+      "atlas": "a",
+      "row": 1,
+      "frames": 8,
+      "frameMs": 100,
+      "loop": true,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "sit_down": {
+      "atlas": "a",
+      "row": 2,
+      "frames": 8,
+      "frameMs": 90,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "stand_up": {
+      "atlas": "a",
+      "row": 3,
+      "frames": 8,
+      "frameMs": 90,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "write": {
+      "atlas": "write",
+      "row": 0,
+      "frames": 16,
+      "frameMs": 80,
+      "loop": true,
+      "width": 315,
+      "height": 311,
+      "anchor": [
+        157,
+        210
+      ],
+      "scale": 0.32,
+      "art": "validated-original"
+    },
+    "pick_up_book": {
+      "atlas": "a",
+      "row": 4,
+      "frames": 8,
+      "frameMs": 100,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "read": {
+      "atlas": "a",
+      "row": 5,
+      "frames": 8,
+      "frameMs": 240,
+      "loop": true,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "put_down_book": {
+      "atlas": "a",
+      "row": 6,
+      "frames": 8,
+      "frameMs": 100,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "pick_up_cup": {
+      "atlas": "a",
+      "row": 7,
+      "frames": 8,
+      "frameMs": 110,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "drink": {
+      "atlas": "b",
+      "row": 0,
+      "frames": 8,
+      "frameMs": 150,
+      "loop": true,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "put_down_cup": {
+      "atlas": "b",
+      "row": 1,
+      "frames": 8,
+      "frameMs": 110,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "stretch": {
+      "atlas": "b",
+      "row": 2,
+      "frames": 8,
+      "frameMs": 180,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "rest": {
+      "atlas": "b",
+      "row": 3,
+      "frames": 8,
+      "frameMs": 320,
+      "loop": true,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "sleep": {
+      "atlas": "b",
+      "row": 4,
+      "frames": 8,
+      "frameMs": 400,
+      "loop": true,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "celebrate": {
+      "atlas": "b",
+      "row": 5,
+      "frames": 8,
+      "frameMs": 140,
+      "loop": false,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    },
+    "observe": {
+      "atlas": "b",
+      "row": 6,
+      "frames": 8,
+      "frameMs": 240,
+      "loop": true,
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        48,
+        104
+      ],
+      "scale": 1,
+      "art": "artistic-review"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Linux browser emulation, not physical iPad",
+  "firstTabletMatrix": {
+    "startTime": "2026-11-29T15:31:06.177Z",
+    "duration": 93149.32500000001,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "observations": [
+    {
+      "browserName": "chromium",
+      "heapUsedDelta": 875612,
+      "metrics": {
+        "frames": 29,
+        "paints": 42,
+        "maxFrameMs": 2.099999999627471,
+        "maxIntervalMs": 100.10000000000002,
+        "paintMs": 45.29999999143183,
+        "elapsedMs": 783.272
+      }
+    },
+    {
+      "browserName": "webkit",
+      "heapUsedDelta": null,
+      "metrics": {
+        "frames": 124,
+        "paints": 103,
+        "maxFrameMs": 3,
+        "maxIntervalMs": 472,
+        "paintMs": 97,
+        "elapsedMs": 10169
+      }
+    }
+  ]
+}

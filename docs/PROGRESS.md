@@ -39,8 +39,12 @@ Décisions : branche feat/living-companion locale, aucun commit/push/merge/dépl
 
 ## V1.1 — mission complète du manager (en cours)
 - [x] Audit : branche feat/living-companion, prototype local existant préservé ; référence officielle Figma 7:132 consultée.
-- [ ] Production et inspection des animations / métadonnées, conservation de l’écriture validée.
-- [ ] Moteur enrichi, zones globales sûres, vue immersive utilisant le chrono existant, réglages.
+- [x] Écriture validée conservée ; 15 nouvelles animations candidates générées, normalisées et inspectées avec métadonnées (validation artistique du manager toujours requise).
+- [x] Moteur enrichi, zones globales sûres, vue immersive avec le chrono existant et réglages persistants implémentés.
 - [ ] Recette fonctionnelle, responsive, animation et performances navigateur ; captures/vidéo.
 - [ ] Commits, branche GitHub, PR et Preview si accessible ; aucune fusion/production.
 Décision : la référence Figma décrit un atlas 1228×1156 / 400 ms mais ne contient pas ce PNG (import manuel requis). Le kit fourni contient write.png 1260×1244 / 80 ms, identifié comme validé par son README : conservation binaire de cet atlas, aucune reconstruction de la plume. Les nouveaux assets seront qualifiés uniquement après inspection visuelle.
+
+### Livraison demandée sans prolonger les vérifications
+Le manager demande de pousser maintenant pour limiter le crédit. Code V1.1 implémenté, aucun changement Supabase/économie/authentification ; les handlers et le calcul du chrono réel sont conservés. Vérifications déjà exécutées : lint/build, 60 tests unitaires dont 24 h de moteur simulées, 28 E2E mobile/desktop, une matrice complète de 12 tests iPad émulés Chromium/WebKit et 203 contrôles SQL locaux réussis. Après les derniers raffinements visuels, une seconde matrice a passé 11/12 tests ; le stress WebKit de 25 routes a dépassé 30 s sur cet hôte. Son budget est maintenant 60 s mais cette ultime passe n’a pas été relancée. Les raffinements récents (accessoires portés, compaction immersive et effacement immédiat lors des changements de géométrie) ont passé lint/tests/build, sans répétition intégrale de la matrice.
+WebKit Linux a été débloqué par bibliothèques Ubuntu extraites localement dans .companion-kit, sans installation système ; ce n’est pas Safari sur un iPad physique. Captures et vidéos avec données synthétiques enregistrées et inspectées. Écriture originale seule héritée comme validée ; les autres poses restent candidates à approbation artistique. Verdict production NO-GO en attente de cette approbation, du contrôle final et de l’iPad réel. Branche et PR uniquement ; aucune fusion/production.
