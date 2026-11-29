@@ -166,3 +166,10 @@ test-results/
 
 # Original companion kit extracted for local analysis/demo only
 .companion-kit/
+
+# Confidential narrative material must never enter the public repository.
+**/campaign.json
+*CONFIDENTIELLE*.zip
+**/EDITORIAL_REPORT_PRIVATE.md
+**/*.private.sql
+**/*.confidential.json

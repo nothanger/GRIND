@@ -60,3 +60,7 @@ PWA : seuls HTML/JS/CSS/SVG/icônes publics sont précachés. Aucun cache Auth/A
 Les notes et le travail restent déclaratifs. GRIND garantit la cohérence comptable, pas la concentration réelle. Les loisirs de base, le repos et les besoins personnels restent gratuits.
 
 Réforme économique : les tests de paliers, Paris/minuit, pause et rechargement sont inclus dans `npm run test:e2e`. Pour la recette tablette simulée Chromium/WebKit (navigateurs installés), exécuter `npm exec playwright -- test --config playwright.companion.config.ts`. Les résultats sur machine Linux ne remplacent pas un test sur iPad physique.
+
+## Intégration facultative V1.2
+
+Le module est livré sur branche dédiée, désactivé par défaut. Le contenu reste exclusivement privé et séparé du dépôt public. [Guide technique sans contenu éditorial](docs/NARRATIVE.md). Ne pas activer, importer de contenu distant ou lancer une Preview sans validation du manager.

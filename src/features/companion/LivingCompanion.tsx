@@ -18,6 +18,7 @@ export function LivingCompanion(){
   return()=>{live=false;runtime.current?.stop();runtime.current=null}
  },[presentation,preferences.enabled])
  useEffect(()=>{presentation.update(snapshot?.sessions??[]);runtime.current?.refresh()},[presentation,snapshot?.sessions])
+ useEffect(()=>{const observe=()=>{if(presentation.engine.mode!=='focus'){presentation.engine.go('observe');runtime.current?.refresh()}};window.addEventListener('grind-story-focus',observe);return()=>window.removeEventListener('grind-story-focus',observe)},[presentation])
  useEffect(()=>{runtime.current?.configure(preferences,pathname==='/focus'&&preferences.immersive)},[preferences,pathname])
  if(!preferences.enabled)return null
  return <><canvas className="companion-overlay" ref={canvas} width={1} height={1} aria-hidden="true" data-testid="living-companion"/>{error&&document.querySelector('[data-companion-header]')&&createPortal(<img className="companion-fallback" src="/companion/static.png" alt="" aria-hidden="true"/>,document.querySelector('[data-companion-header]')!)}</>

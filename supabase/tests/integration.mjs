@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+import {verifyNarrative} from './narrative.mjs'
 import {prepareLegacyPay,verifyProgressivePay} from './progressive-pay.mjs'
 import {installPermissionWitnesses,verifyPermissions} from './permissions.mjs'
 import {randomUUID as uuid} from 'node:crypto'
@@ -113,5 +114,6 @@ try{
  ok(!(await rpc(b,'snapshot')).subjects.some(x=>x.name==='Matière ajoutée légitimement'),'isolation de la matière créée')
  ok((await admin.query("select count(*)::int n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity")).rows[0].n===0,'RLS partout')
  await verifyProgressivePay({admin,connect,rpc,act,age,open,ok,fail,legacy})
+ await verifyNarrative({admin,connect,rpc,ok,fail})
  console.log(`SQL PostgreSQL réel : ${checks} contrôles réussis, dont concurrence achats, RLS A/B/anon, idempotence et économie.`)
 }finally{for(const c of [a,b,anon,admin])if(c)await c.end();await db.stop();await rm(dir,{recursive:true,force:true})}

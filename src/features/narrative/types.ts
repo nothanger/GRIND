@@ -1,0 +1,6 @@
+export type StoryChoice={prompt:string;options:{id:string;label:string}[];selected:{id:string;reply:string}|null}
+export type StoryScene={id:string;acknowledged:boolean;choice_closed?:boolean;content:{title:string;text:string;dialogue:{speaker:string;line:string}[];additions:string[];choice:StoryChoice|null}}
+export type SchoolEvent={id:string;title:string;subject_id:string|null;kind:'written'|'oral'|'practical'|'generic';day:string;time:string|null;graded:boolean;goal_days:number|null;state:string;grade_id:string|null;revision:number;fragment:{text:string;next:string}|null;narrative_title?:string|null;preparation_days:number;session_ids:string[]}
+export type StorySnapshot={enabled:boolean;reading_enabled?:boolean;can_advance?:boolean;complete?:boolean;scenes?:StoryScene[];events?:SchoolEvent[];selected_event?:string|null;journal?:{id:string;event_id:string|null;body:{text:string;next?:string};revision:number}[];server_day?:string;empty_text?:string|null;overlap_text?:string|null}
+export type StoryAction='advance'|'acknowledge'|'choose'|'preferences'|'reset'|'event_save'|'event_select'|'event_link_session'|'event_result'|'event_cancel'|'event_archive'|'event_complete'|'event_wait'
+export const NARRATIVE_ENABLED=import.meta.env.VITE_NARRATIVE_ENABLED==='true'

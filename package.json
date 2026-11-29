@@ -1,6 +1,6 @@
 {
   "name": "grind",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,7 +11,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "narrative:prepare": "node --experimental-strip-types scripts/prepare-narrative.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.50.0",
