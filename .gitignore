@@ -163,3 +163,6 @@ dist/
 node_modules/
 playwright-report/
 test-results/
+
+# Original companion kit extracted for local analysis/demo only
+.companion-kit/

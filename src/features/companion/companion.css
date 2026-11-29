@@ -1,0 +1,4 @@
+.living-companion{margin:0 auto 24px;max-width:800px;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.companion-stage{width:100%;aspect-ratio:20/9;pointer-events:none;user-select:none;-webkit-user-select:none}
+.companion-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.living-companion figcaption{padding:8px 12px;font-size:12px;line-height:16px;color:var(--muted)}

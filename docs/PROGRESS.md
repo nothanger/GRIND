@@ -27,3 +27,20 @@ Décision : aucun changement métier ou de design ; aucune base distante contact
 - [x] Manifeste GRIND/standalone/couleurs #201735, purposes any/maskable distincts, liens HTML, anciennes icônes retirées. Test navigateur réel : anciennes entrées de précache supprimées à l’activation ; six nouveaux assets présents. Prompt de mise à jour existant conservé.
 - [x] npm run lint, npm test (22 tests), npm run build réussis (build relancé après une première interruption). Version npm 1.0.1, dépendances inchangées. Aucune modification de src/, de Supabase, de l’économie ou des menus.
 Décision : marge maskable de 32 px sur 512, fond opaque #201735 ; fond de l’export standard #211238 conforme au cadre Figma. Publication sur main explicitement autorisée avec le message demandé.
+
+## Living Companion — préparation locale
+- [x] Kit analysé, README original archivé ; moteur et atlas copiés octet pour octet. Démo autonome Chromium testée (marche/lecture/boisson/gel, zéro réseau HTTP et zéro erreur JS) ; les 11 assertions originales passent.
+- [x] Intégration isolée dans src/features/companion et montage unique dans Shell authentifié, en dehors de l’Outlet. Atelier réservé sans interception des clics ; état conservé entre routes, lecture seule des sessions, aucune reprise du chrono démonstratif.
+- [x] RAF, écriture 80 ms/image, cadence indépendante, fonds pré-rendus, DPR ≤2, ResizeObserver, arrêt caché/hors écran/pagehide/démontage, reprise pageshow sans rattrapage et prefers-reduced-motion. Atlas manquant non bloquant. Personnage original et PNG inchangés, aucun GIF.
+- [x] Lint, 27 tests unitaires et build réussis ; 24 E2E mobile/desktop HTTP mockés et 4 scénarios iPad Chromium tactiles réussis. Persistance, rotation, compteurs indépendants, célébration unique, modes réduits, visibilité/pageshow et nettoyage vérifiés. Captures locales inspectées.
+- [ ] Validation WebKit/Safari/PWA sur iPad réel : WebKit téléchargé mais lancement refusé (bibliothèques système Ubuntu requises absentes sur hôte Arch). Procédure exacte dans docs/living-companion/INTEGRATION.md ; ne pas présenter ces tests comme passés.
+- [ ] Remplacer les poses mobiles provisoires par les animations artistiques définitives, puis obtenir la validation du manager avant toute production.
+Décisions : branche feat/living-companion locale, aucun commit/push/merge/déploiement ; Supabase, économie, services réseau et chronomètre de focus inchangés. Démo extraite dans .companion-kit ignorée de Git/ESLint, aucun paquet ajouté. Les tests de visibilité mettent réellement l’atelier hors écran plutôt que supposer qu’une page courte remplit l’iPad.
+
+## V1.1 — mission complète du manager (en cours)
+- [x] Audit : branche feat/living-companion, prototype local existant préservé ; référence officielle Figma 7:132 consultée.
+- [ ] Production et inspection des animations / métadonnées, conservation de l’écriture validée.
+- [ ] Moteur enrichi, zones globales sûres, vue immersive utilisant le chrono existant, réglages.
+- [ ] Recette fonctionnelle, responsive, animation et performances navigateur ; captures/vidéo.
+- [ ] Commits, branche GitHub, PR et Preview si accessible ; aucune fusion/production.
+Décision : la référence Figma décrit un atlas 1228×1156 / 400 ms mais ne contient pas ce PNG (import manuel requis). Le kit fourni contient write.png 1260×1244 / 80 ms, identifié comme validé par son README : conservation binaire de cet atlas, aucune reconstruction de la plume. Les nouveaux assets seront qualifiés uniquement après inspection visuelle.
