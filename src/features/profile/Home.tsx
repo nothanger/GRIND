@@ -1,0 +1,5 @@
+import {Link} from 'react-router-dom'
+import {useData} from '../../lib/data'
+import {fmt,parisDay} from '../../lib/economy'
+import {Hero,Stat,Average,Quests,History} from '../../components/ui/Common'
+export function Home(){const {snapshot:s}=useData();if(!s)return null;const day=parisDay(new Date(s.server_now)),gains=s.transactions.filter(t=>t.day===day&&t.xp_delta>0).reduce((n,t)=>n+t.amount,0);return <div className="stack"><div><h1>Ton aventure</h1><p>Bienvenue, {s.profile.display_name}.</p></div><div className="home-board"><div className="home-summary stack"><Hero/><div className="stats"><Stat label="Solde confirmé" value={`${fmt(s.balance.available_balance)} G`}/><Stat label="Gains du jour" value={`+${fmt(gains)} G`}/></div></div><div className="home-quests"><Quests/></div><div className="home-goal stack"><Average/><Link className="button" to="/focus">Commencer une quête <span aria-hidden="true">›</span></Link>{!s.sessions.some(x=>x.state==='completed')&&<p>Première quête à accomplir</p>}<History limit={1}/></div></div></div>}

@@ -1,0 +1,15 @@
+import {describe,test,expect} from 'vitest'
+import {averages,gradeReward,normalized,gradeTargets,rank,level,elapsed,focusPay,parisDay,monday,quests,streak} from './economy'
+import type {Grade,Focus} from './types'
+const grade=(id:string,score:number,rest:Partial<Grade>={}):Grade=>({id,subject_id:'math',title:id,assessment_date:'2026-11-29',score,out_of:20,coefficient:1,awarded_amount:0,deleted_at:null,...rest})
+const session=(rest:Partial<Focus>={}):Focus=>({id:'s',subject_id:'math',label:'',planned_minutes:25,state:'completed',started_at:'2026-11-29T10:00:00Z',running_since:null,worked_seconds:1500,paid_minutes:25,day:'2026-11-29',evidence:'Preuve',...rest})
+describe('contrat économique',()=>{
+ test.each([[9.99,0],[10,5],[12,15],[14,25],[15,40],[16,60],[18,80],[20,100]])('borne %s', (n,g)=>expect(gradeReward(n)).toBe(g))
+ test('normalisation sans arrondi',()=>expect(gradeReward(normalized(8.5,14))).toBe(15))
+ test('moyennes pondérées puis moyenne des matières',()=>{expect(averages([]).general).toBeNull();const a=averages([grade('a',15,{coefficient:2}),grade('b',10),grade('c',20,{subject_id:'fr'})]);expect(a.subjects.get('math')).toBeCloseTo(13.333333);expect(a.general).toBeCloseTo(16.666667)})
+ test('chronologie, anciennes notes et corrections',()=>{const gs=[grade('a',10,{assessment_date:'2026-11-28'}),grade('b',12),grade('c',14,{assessment_date:'2026-11-30'})];expect([...gradeTargets(gs,'2026-11-29').values()]).toEqual([0,40,50]);expect(gradeTargets(gs.map(g=>g.id==='b'?{...g,deleted_at:'now'}:g),'2026-11-29').get('c')).toBe(50);expect(gradeTargets(gs.map(g=>g.id==='a'?{...g,score:11}:g),'2026-11-29').get('b')).toBe(15);expect(gradeTargets([grade('first',12)],'2026-11-29').get('first')).toBe(15)})
+ test.each([[0,'Bronze'],[500,'Argent'],[1500,'Or'],[3000,'Platine'],[5000,'Diamant'],[10000,'Master'],[20000,'Légende']])('rang %s',(xp,name)=>{expect(rank(Number(xp))).toBe(name);expect(level(Number(xp))).toBe(1+Math.floor(Number(xp)/100))})
+ test('durées, pause, reload et limites',()=>{const s=session({state:'active',running_since:'2026-11-29T10:05Z',worked_seconds:300});expect(elapsed(s,Date.parse('2026-11-29T10:10Z'))).toBe(600);expect(elapsed({...s,state:'paused',running_since:null},Date.parse('2026-11-29T11:00Z'))).toBe(300);expect(focusPay(299,0)).toBe(0);expect(focusPay(300,0)).toBe(5);expect(focusPay(1559,0)).toBe(25);expect(focusPay(9000,0)).toBe(90);expect(focusPay(5400,140)).toBe(10);expect(focusPay(5400,150)).toBe(0)})
+ test('Paris DST, jour et semaine ISO',()=>{expect(parisDay(new Date('2026-03-28T23:30Z'))).toBe('2026-03-29');expect(parisDay(new Date('2026-10-25T23:30Z'))).toBe('2026-10-26');expect(monday('2026-11-29')).toBe('2026-11-23');expect(monday('2026-11-30')).toBe('2026-11-30')})
+ test('missions et série sans gain fictif',()=>{const ss=Array.from({length:5},(_,i)=>session({id:String(i),day:`2026-11-${23+i}`,worked_seconds:3600,subject_id:String(i%3)}));const q=quests(ss,[],'2026-11-29');expect(q.slice(0,3).every(q=>q.value>=q.target)).toBe(true);expect(q.every(q=>!q.awarded)).toBe(true);expect(streak(ss,'2026-11-28')).toBe(5);expect(quests(ss,[],'2026-11-30')[0].value).toBe(0)})
+})

@@ -1,0 +1,13 @@
+import type {FormEvent} from 'react'
+import {useState} from 'react'
+import {useData} from '../../lib/data'
+import {supabase} from '../../lib/supabase'
+import {fmt,monday,parisDay} from '../../lib/economy'
+import {Hero,History,Quests,Stat} from '../../components/ui/Common'
+export function ProfilePage(){const {snapshot:s,busy,online,act}=useData(),[error,setError]=useState('');if(!s)return null;const day=parisDay(new Date(s.server_now)),week=monday(day),mins=(since:string)=>s.sessions.filter(x=>x.state==='completed'&&x.day!>=since&&x.day!<=day).reduce((n,x)=>n+Math.floor(x.worked_seconds/60),0)
+ async function profile(e:FormEvent<HTMLFormElement>){e.preventDefault();await act('profile_update',{display_name:String(new FormData(e.currentTarget).get('display_name'))})}
+ async function subject(e:FormEvent<HTMLFormElement>){e.preventDefault();const form=e.currentTarget;if(await act('subject_create',{name:String(new FormData(form).get('name'))}))form.reset()}
+ async function logout(){setError('');if(!supabase)return;const {error}=await supabase.auth.signOut();if(error)setError('Déconnexion impossible. Réessaie.');else{sessionStorage.clear();if('caches' in window){for(const key of await caches.keys())if(!key.startsWith('workbox-precache'))await caches.delete(key)}}}
+ const seasonEnd=new Date(s.profile.season_start+'T12:00Z');seasonEnd.setUTCDate(seasonEnd.getUTCDate()+27)
+ return <div className="stack"><div><h1>Ton personnage</h1><p>Progression et historique.</p></div><div className="columns"><div className="stack"><Hero/><div className="stats"><Stat label="Solde confirmé" value={`${fmt(s.balance.available_balance)} G`}/><Stat label="Aujourd’hui" value={`${mins(day)} min`}/><Stat label="Cette semaine" value={`${mins(week)} min`}/><Stat label="Objectif scolaire" value="15 / 20"/></div><div className="card"><h2>Saison I · 28 jours</h2><p>Du {new Date(s.profile.season_start+'T12:00Z').toLocaleDateString('fr-FR')} au {seasonEnd.toLocaleDateString('fr-FR')}. Solde et XP sans expiration.</p></div><form className="card stack" onSubmit={profile}><label>Nom du personnage<input name="display_name" required minLength={1} maxLength={60} defaultValue={s.profile.display_name}/></label><button disabled={busy||!online}>Enregistrer le nom</button></form><form className="card stack" onSubmit={subject}><h2>Matières</h2><p>{s.subjects.map(x=>x.name).join(' · ')}</p><label>Nouvelle matière<input name="name" required maxLength={60}/></label><button disabled={busy||!online}>Ajouter la matière</button></form><Quests/>{error&&<p role="alert">{error}</p>}<button className="secondary" disabled={busy} onClick={()=>void logout()}>Se déconnecter</button></div><History/></div></div>
+}

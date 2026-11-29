@@ -1,0 +1,2 @@
+import {useRegisterSW} from 'virtual:pwa-register/react'
+export function PwaUpdate(){const {needRefresh:[needRefresh],updateServiceWorker}=useRegisterSW();if(!needRefresh)return null;return <div className="update banner" role="status">Une mise à jour de GRIND est disponible.<button onClick={()=>{if(window.confirm('Recharger GRIND ? Si une quête est en cours, elle continue sur le serveur. Les formulaires non enregistrés seront perdus.'))void updateServiceWorker(true)}}>Mettre à jour</button></div>}

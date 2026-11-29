@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+.env.local
+.env.local.*
+.vercel/
+dist/
+node_modules/
+playwright-report/
+test-results/
