@@ -56,7 +56,7 @@ WebKit Linux a été débloqué par bibliothèques Ubuntu extraites localement d
 - [x] C — estimation en direct, taux et prochain seuil, règlement profil et contrats normatifs actualisés ; design existant conservé.
 - [x] D — 36 tests navigateur mockés mobile/desktop : paliers pendant session, pause/reload, minuit Paris, non-régression de toutes les pages et du compagnon.
 - [x] E — revue ciblée du dispatcher, droits RPC et RLS inchangés, fractions exactes de bout en bout ; scan secret des 15 fichiers et git diff --check réussis.
-- [ ] Publication — branche `feat/progressive-school-pay` et [PR #2](https://github.com/nothanger/GRIND/pull/2) publiées ; [Preview Vercel](https://grind-3eclm929c-nothangers-projects.vercel.app) READY. Accord du manager reçu ; migration appliquée sur le projet cible, contrôles serveur réussis ; fusion et contrôle de production en cours.
+- [x] Publication — branche `feat/progressive-school-pay` et [PR #2](https://github.com/nothanger/GRIND/pull/2) publiées ; [Preview Vercel](https://grind-3eclm929c-nothangers-projects.vercel.app) READY. Accord du manager reçu ; migration appliquée et vérifiée, PR #2 fusionnée dans main (`2d872925695ee7faa032f4a6ad76ca39501944e7`). Déploiement Vercel production READY : https://grind-two-mu.vercel.app.
 Validation intermédiaire : lint et 74 tests unitaires réussis, build réussi, 247 contrôles SQL/RLS/RPC/concurrence réussis, dont achats concurrents avec solde fractionnaire.
 Décision : XP conserve la correspondance avec les gains positifs de travail, désormais au quart de G. Aucun bonus, note, prix ni récompense de mission modifié. Les transactions antérieures et les résultats d’idempotence sont conservés.
 
